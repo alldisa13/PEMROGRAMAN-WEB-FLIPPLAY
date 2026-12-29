@@ -1,4 +1,5 @@
-# FlipPlay API dan Frontend
+# PEMROGRAMAN-WEB-FLIPPLAY
+## FlipPlay API dan Frontend
 
 REST API katalog anime dan film (Laravel, MySQL, JWT) beserta frontend JavaScript murni.
 Fitur: register dan login, role `user` dan `creator`, Creator Studio (tambah, ubah, hapus konten, upload cover), katalog publik.
