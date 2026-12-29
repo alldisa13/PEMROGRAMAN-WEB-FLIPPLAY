@@ -29,6 +29,9 @@ class StoreMediaRequest extends FormRequest
             'rating'       => [$req, 'numeric', 'between:0,10'],
             'is_available' => ['sometimes', 'boolean'],
 
+            // Upload thumbnail: opsional
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+
             'episodes' => [$isPost ? 'required_if:type,anime' : 'sometimes', 'nullable', 'integer', 'min:1'],
             'studio'   => [$isPost ? 'required_if:type,anime' : 'sometimes', 'nullable', 'string', 'max:255'],
             'duration' => [$isPost ? 'required_if:type,film'  : 'sometimes', 'nullable', 'integer', 'min:1'],
@@ -43,6 +46,9 @@ class StoreMediaRequest extends FormRequest
             'title.unique'   => 'Judul media sudah ada',
             'type.in'        => 'Jenis harus anime atau film',
             'rating.between' => 'Rating harus antara 0 sampai 10',
+            'thumbnail.image' => 'Thumbnail harus berupa gambar',
+            'thumbnail.mimes' => 'Thumbnail harus berformat jpg, jpeg, png, atau webp',
+            'thumbnail.max'   => 'Ukuran thumbnail maksimal 2 MB',
         ];
     }
 }

@@ -1,0 +1,26 @@
+:root { --bg:#14121f; --card:#201c33; --ink:#f1edff; --muted:#a79fc9; --accent:#ffb02e; --danger:#ff6b6b; --ok:#6fe3a5; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Trebuchet MS", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 28px; background: var(--card); }
+header strong { font: 700 1.5rem Georgia, serif; color: var(--accent); }
+#nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+a { color: var(--ink); }
+main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.error { color: var(--danger); } .ok { color: var(--ok); }
+#notice { min-height: 1.5em; margin: 0 0 12px; }
+form { display: flex; flex-direction: column; gap: 6px; background: var(--card); padding: 20px; max-width: 460px; }
+.wide { max-width: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 16px; }
+.wide > * { min-width: 0; } .wide .full { grid-column: 1 / -1; }
+input, select { width: 100%; padding: 8px; border: 1px solid #4a4370; background: var(--bg); color: var(--ink); font: inherit; }
+small { color: var(--danger); min-height: 1em; display: block; }
+button { padding: 8px 14px; border: 0; background: var(--accent); color: #14121f; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button.danger { background: var(--danger); } button.plain { background: none; color: var(--ink); border: 1px solid var(--muted); }
+#media-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card { display: flex; gap: 12px; background: var(--card); padding: 12px; }
+.card h3 { margin: 0; } .card p { margin: 2px 0; color: var(--muted); }
+.cover { width: 90px; height: 130px; flex: none; object-fit: cover; background: #332d52; color: var(--muted); font-size: .75rem; display: grid; place-items: center; text-align: center; }
+.card button { margin: 6px 6px 0 0; }
+nav.pager { display: flex; gap: 8px; margin-top: 16px; }
+@media (max-width: 600px) { .wide { grid-template-columns: 1fr; } }

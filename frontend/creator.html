@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><strong>FlipPlay</strong><div id="nav"></div></header>
+  <main hidden>
+    <p id="notice" role="status"></p>
+    <h1>Creator Studio</h1>
+    <form id="media-form" class="wide" novalidate>
+      <h2 id="form-title" class="full">Tambah konten</h2>
+      <div><label>Jenis <select name="type"><option value="anime">Anime</option><option value="film">Film</option></select></label><small id="error-type"></small></div>
+      <div><label>Judul <input name="title"></label><small id="error-title"></small></div>
+      <div><label>Tahun <input type="number" name="year"></label><small id="error-year"></small></div>
+      <div><label>Rating (0-10) <input type="number" step="0.1" name="rating"></label><small id="error-rating"></small></div>
+      <div id="anime-fields" class="full wide">
+        <div><label>Episode <input type="number" name="episodes"></label><small id="error-episodes"></small></div>
+        <div><label>Studio <input name="studio"></label><small id="error-studio"></small></div>
+      </div>
+      <div id="film-fields" class="full wide">
+        <div><label>Durasi (menit) <input type="number" name="duration"></label><small id="error-duration"></small></div>
+        <div><label>Sutradara <input name="director"></label><small id="error-director"></small></div>
+      </div>
+      <div><label>Ketersediaan <select name="is_available"><option value="1">Tersedia</option><option value="0">Tidak tersedia</option></select></label></div>
+      <div><label>Cover (jpg, png, webp, maks 2 MB) <input type="file" name="thumbnail" accept="image/*"></label><small id="error-thumbnail"></small></div>
+      <div class="full"><button type="submit">Simpan</button> <button id="cancel-edit" class="plain" type="button" hidden>Batal ubah</button></div>
+    </form>
+    <h2>Konten saya</h2>
+    <p id="status" role="status"></p>
+    <div id="media-list"></div>
+    <nav class="pager"><button id="prev" type="button" hidden>Sebelumnya</button><button id="next" type="button" hidden>Berikutnya</button></nav>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/creator.js"></script>
+</body>
+</html>

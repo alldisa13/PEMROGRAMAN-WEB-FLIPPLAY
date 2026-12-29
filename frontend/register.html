@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><strong>FlipPlay</strong><div id="nav"></div></header>
+  <main>
+    <p id="notice" role="status"></p>
+    <form id="register-form" novalidate>
+      <h1>Daftar</h1>
+      <label>Nama <input name="name"></label><small id="error-name"></small>
+      <label>Email <input type="email" name="email"></label><small id="error-email"></small>
+      <label>Password (minimal 8 karakter) <input type="password" name="password"></label><small id="error-password"></small>
+      <button type="submit">Daftar</button>
+      <p>Sudah punya akun? <a href="login.html">Masuk</a></p>
+    </form>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

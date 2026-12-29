@@ -16,13 +16,6 @@ class UserController extends Controller
         return UserResource::collection(User::paginate(10));
     }
 
-    public function store(Request $request)
-    {
-        $data = $request->validate(['name' => 'required|string|max:255']);
-        $user = User::create($data);
-        return (new UserResource($user))->response()->setStatusCode(201);
-    }
-
     public function show(User $user)
     {
         return new UserResource($user->load('media'));
@@ -31,12 +24,14 @@ class UserController extends Controller
     // GET /users/{user}/collection  -> pengganti getCollection()
     public function collection(User $user)
     {
+        $this->authorizeCollection($user);
         return MediaResource::collection($user->media()->get());
     }
 
     // POST /users/{user}/collection -> pengganti addToCollection()
     public function addToCollection(AddToCollectionRequest $request, User $user)
     {
+        $this->authorizeCollection($user);
         $media = Media::findOrFail($request->validated('media_id'));
 
         if (! $media->is_available) {
@@ -57,11 +52,27 @@ class UserController extends Controller
     // DELETE /users/{user}/collection/{media}
     public function removeFromCollection(User $user, Media $media)
     {
+        $this->authorizeCollection($user);
         if (! $user->media()->wherePivot('media_id', $media->id)->exists()) {
             return response()->json(['message' => 'Media tidak ada di koleksi'], 404);
         }
 
         $user->media()->detach($media->id);
         return response()->json(['message' => 'Media berhasil dihapus dari koleksi']);
+    }
+
+    /**
+     * Pengguna biasa hanya boleh mengelola koleksinya sendiri.
+     * Creator boleh mengelola koleksi siapa pun.
+     */
+    private function authorizeCollection(User $user): void
+    {
+        $authUser = auth('api')->user();
+
+        abort_unless(
+            $authUser->id === $user->id || $authUser->isCreator(),
+            403,
+            'Forbidden'
+        );
     }
 }

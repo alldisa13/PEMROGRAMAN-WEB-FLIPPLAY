@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class MediaResource extends JsonResource
 {
@@ -21,6 +22,10 @@ class MediaResource extends JsonResource
             'year'         => $this->year,
             'rating'       => $this->rating,
             'is_available' => $this->is_available,
+            'thumbnail_path' => $this->thumbnail_path,
+            'thumbnail_url'  => $this->thumbnail_path
+                ? Storage::disk('public')->url($this->thumbnail_path)
+                : null,
             'episodes'     => $this->when($this->type === 'anime', $this->episodes),
             'studio'       => $this->when($this->type === 'anime', $this->studio),
             'duration'     => $this->when($this->type === 'film', $this->duration),

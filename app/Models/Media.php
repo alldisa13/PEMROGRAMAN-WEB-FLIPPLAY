@@ -12,6 +12,7 @@ class Media extends Model
     protected $fillable = [
         'type', 'title', 'year', 'rating', 'is_available',
         'episodes', 'studio', 'duration', 'director',
+        'thumbnail_path',
     ];
 
     protected $casts = [
@@ -23,6 +24,19 @@ class Media extends Model
     public function scopeAvailable($query)
     {
         return $query->where('is_available', true);
+    }
+
+    // Query scope: filter pencarian (dipakai bersama oleh route publik dan Creator Studio)
+    public function scopeFilter($query, $request)
+    {
+        if ($request->filled('title')) {
+            $query->where('title', 'like', '%' . $request->title . '%');
+        }
+        if ($request->boolean('available')) {
+            $query->available();
+        }
+
+        return $query;
     }
 
     public function users(): BelongsToMany
