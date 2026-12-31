@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 class CreatorSeeder extends Seeder
 {
     /**
-     * Akun creator TIDAK bisa dibuat lewat register (role default = user),
+     * ini Akun creator TIDAK bisa dibuat lewat register (role default = user),
      * jadi dibuat lewat seeder.
      */
     public function run(): void
