@@ -4,6 +4,20 @@
 REST API katalog anime dan film (Laravel, MySQL, JWT) beserta frontend JavaScript murni.
 Fitur: register dan login, role `user` dan `creator`, Creator Studio (tambah, ubah, hapus konten, upload cover), katalog publik.
 
+## Fitur dan cara penggunaan
+| Fitur | Cara pakai |
+|---|---|
+| Daftar akun | Buka menu **Daftar**, isi form, lalu kirim. Akun baru ber-role `user`. |
+| Login dan logout | Buka menu **Masuk** untuk login. Klik **Keluar** untuk logout. |
+| Katalog publik | Buka `index.html` (tanpa login). Pindah halaman dengan tombol Sebelumnya/Berikutnya. |
+| Tambah konten (creator) | Buka **Creator Studio**, pilih jenis anime/film, isi form dan cover, lalu simpan. |
+| Ubah konten (creator) | Klik **Ubah** pada kartu, edit data, lalu simpan. Cover lama tetap dipakai jika tidak memilih file baru. |
+| Hapus konten (creator) | Klik **Hapus**, lalu konfirmasi. |
+| Koleksi pribadi (API, belum ada tampilan di frontend) | Di Postman, jalankan request login, lalu pakai folder **Koleksi** untuk melihat, menambah, dan menghapus. Sesuaikan ID user di URL dengan akun yang login. |
+
+## Pengujian API
+Impor `FlipPlay.postman_collection.json` ke Postman, jalankan backend, lalu jalankan request login sebelum request yang butuh token. Detail endpoint ada di `API.md`.
+
 ## Teknologi
 Laravel, MySQL, JWT (`php-open-source-saver/jwt-auth`), HTML, CSS, JavaScript murni (fetch).
 
@@ -17,8 +31,6 @@ Laravel, MySQL, JWT (`php-open-source-saver/jwt-auth`), HTML, CSS, JavaScript mu
 ## Menjalankan backend
 ```bash
 composer install
-composer require php-open-source-saver/jwt-auth
-php artisan vendor:publish --provider="PHPOpenSourceSaver\JWTAuth\Providers\LaravelServiceProvider"
 cp .env.example .env          # Windows: copy .env.example .env, lalu isi DB_DATABASE (database sudah dibuat di MySQL)
 php artisan key:generate
 php artisan jwt:secret
