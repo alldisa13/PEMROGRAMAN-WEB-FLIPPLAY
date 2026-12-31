@@ -57,4 +57,4 @@ Buka `http://127.0.0.1:5500`. Alamat backend diatur di satu tempat: `API_BASE_UR
 | user | andi@flipplay.test | password123 |
 | user | budi@flipplay.test | password123 |
 
-Akun baru lewat halaman Daftar selalu ber-role `user`.
+Akun baru lewat halaman Daftar yang selalu ber-role `user`.
