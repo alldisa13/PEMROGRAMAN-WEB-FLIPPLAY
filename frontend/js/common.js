@@ -1,4 +1,3 @@
-// Konfigurasi terpusat: satu-satunya tempat alamat backend ditulis
 const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
 const $ = (selector) => document.querySelector(selector);
@@ -21,7 +20,6 @@ function notify(text, isError = false) {
   el.className = isError ? 'error' : 'ok';
 }
 
-// Pesan yang harus tetap tampil setelah pindah halaman (mis. "sesi berakhir")
 function goToLogin(text, isError = true) {
   sessionStorage.setItem('flash', JSON.stringify({ text, isError }));
   location.href = 'login.html';
@@ -35,7 +33,6 @@ function showFlash() {
   notify(text, isError);
 }
 
-// Semua request ke backend lewat fungsi ini
 async function apiFetch(endpoint, options = {}) {
   const { noRedirect, ...fetchOptions } = options;
   const token = localStorage.getItem('token');
@@ -55,7 +52,6 @@ async function apiFetch(endpoint, options = {}) {
   const body = await response.json().catch(() => null);
 
   if (!response.ok) {
-    // 401 di luar proses login = token hilang, kedaluwarsa, atau sudah logout
     if (response.status === 401 && !noRedirect) {
       clearSession();
       goToLogin('Sesi kamu telah berakhir, silakan login kembali.');
@@ -69,7 +65,6 @@ async function apiFetch(endpoint, options = {}) {
   return body;
 }
 
-// Dipakai semua form: loading, tombol nonaktif, error 422 per field, 403
 async function submitForm(event, action) {
   event.preventDefault();
   const form = event.target;
@@ -100,11 +95,10 @@ async function submitForm(event, action) {
   }
 }
 
-// Menu mengikuti role: Creator Studio hanya tampil untuk creator
 function renderNav() {
   const links = [['index.html', 'Katalog']];
   if (getRole() === 'creator') links.push(['creator.html', 'Creator Studio']);
-  if (isLoggedIn()) links.push(['koleksi.html', 'Koleksi Saya']);
+  if (isLoggedIn()) links.push(['koleksi.html', 'Koleksi Saya'], ['riwayat.html', 'Riwayat']);
   if (!isLoggedIn()) links.push(['login.html', 'Masuk'], ['register.html', 'Daftar']);
 
   const items = links.map(([href, text]) => {
@@ -131,14 +125,13 @@ async function logout() {
   try {
     await apiFetch('/auth/logout', { method: 'POST', noRedirect: true });
   } catch {
-    // token tetap dihapus di sisi client walau request logout gagal
+    // token tetap dihapus walau request logout gagal
   } finally {
     clearSession();
     goToLogin('Kamu sudah keluar.', false);
   }
 }
 
-// Kartu konten; textContent dipakai agar aman dari XSS
 function mediaCard(m, buttons = []) {
   const card = document.createElement('article');
   card.className = 'card';
@@ -156,7 +149,10 @@ function mediaCard(m, buttons = []) {
   const title = document.createElement('h3');
   const meta = document.createElement('p');
   const detail = document.createElement('p');
-  title.textContent = m.title;
+  const link = document.createElement('a');
+  link.href = `detail.html?id=${m.id}`;
+  link.textContent = m.title;
+  title.append(link);
   meta.textContent = `${m.type === 'anime' ? 'Anime' : 'Film'}, ${m.year}, rating ${m.rating}${m.is_available ? '' : ' (tidak tersedia)'}`;
   detail.textContent = m.type === 'anime'
     ? `${m.episodes ?? '-'} episode, studio ${m.studio ?? '-'}`
@@ -167,7 +163,6 @@ function mediaCard(m, buttons = []) {
   return card;
 }
 
-// Tombol Sebelumnya/Berikutnya
 function updatePager(meta) {
   $('#prev').hidden = meta.current_page <= 1;
   $('#next').hidden = meta.current_page >= meta.last_page;
