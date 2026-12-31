@@ -2,7 +2,7 @@
 ## FlipPlay API dan Frontend
 
 REST API katalog anime dan film (Laravel, MySQL, JWT) beserta frontend JavaScript murni.
-Fitur: register dan login, role `user` dan `creator`, Creator Studio (tambah, ubah, hapus konten, upload cover), katalog publik.
+Fitur: register dan login, role `user` dan `creator`, Creator Studio (tambah, ubah, hapus konten, upload cover), katalog publik, pencarian dan filter, koleksi pribadi.
 
 ## Fitur dan cara penggunaan
 | Fitur | Cara pakai |
@@ -13,7 +13,8 @@ Fitur: register dan login, role `user` dan `creator`, Creator Studio (tambah, ub
 | Tambah konten (creator) | Buka **Creator Studio**, pilih jenis anime/film, isi form dan cover, lalu simpan. |
 | Ubah konten (creator) | Klik **Ubah** pada kartu, edit data, lalu simpan. Cover lama tetap dipakai jika tidak memilih file baru. |
 | Hapus konten (creator) | Klik **Hapus**, lalu konfirmasi. |
-| Koleksi pribadi (API, belum ada tampilan di frontend) | Di Postman, jalankan request login, lalu pakai folder **Koleksi** untuk melihat, menambah, dan menghapus. Sesuaikan ID user di URL dengan akun yang login. |
+| Koleksi pribadi | Login, klik **+ Koleksi** pada kartu, lalu buka **Koleksi Saya** untuk melihat atau menghapus. |
+| Cari dan filter | Ketik judul di kotak pencarian atau pilih Anime/Film (berlaku untuk halaman yang sedang tampil). |
 
 ## Pengujian API
 Impor `FlipPlay.postman_collection.json` ke Postman, jalankan backend, lalu jalankan request login sebelum request yang butuh token. Detail endpoint ada di `API.md`.
@@ -23,7 +24,7 @@ Laravel, MySQL, JWT (`php-open-source-saver/jwt-auth`), HTML, CSS, JavaScript mu
 
 ## Struktur folder
 - `app/`, `routes/`, `database/` : backend Laravel
-- `frontend/` : halaman `index`, `login`, `register`, `creator` (+ `css/`, `js/`)
+- `frontend/` : halaman `index`, `login`, `register`, `creator`, `koleksi` (+ `css/`, `js/`)
 - `API.md` : dokumentasi endpoint
 - `FlipPlay.postman_collection.json` : koleksi Postman
 - `.env.example` : contoh konfigurasi
@@ -35,6 +36,7 @@ cp .env.example .env          # Windows: copy .env.example .env, lalu isi DB_DAT
 php artisan key:generate
 php artisan jwt:secret
 php artisan migrate --seed
+php artisan db:seed --class=FilmSeeder   # tambahan katalog film
 php artisan storage:link
 php artisan serve
 ```
