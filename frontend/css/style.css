@@ -17,8 +17,11 @@ small { color: var(--danger); min-height: 1em; display: block; }
 button { padding: 8px 14px; border: 0; background: var(--accent); color: #14121f; font: inherit; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
 button.danger { background: var(--danger); } button.plain { background: none; color: var(--ink); border: 1px solid var(--muted); }
+.toolbar { display: flex; gap: 8px; margin-bottom: 16px; }
+.toolbar select { width: 140px; }
 #media-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.card { display: flex; gap: 12px; background: var(--card); padding: 12px; }
+.card { display: flex; gap: 12px; background: var(--card); padding: 12px; border-radius: 10px; transition: transform .15s; }
+.card:hover { transform: translateY(-3px); }
 .card h3 { margin: 0; } .card p { margin: 2px 0; color: var(--muted); }
 .cover { width: 90px; height: 130px; flex: none; object-fit: cover; background: #332d52; color: var(--muted); font-size: .75rem; display: grid; place-items: center; text-align: center; }
 .card button { margin: 6px 6px 0 0; }

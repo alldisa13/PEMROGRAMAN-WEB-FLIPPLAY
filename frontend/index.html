@@ -11,6 +11,10 @@
   <main>
     <p id="notice" role="status"></p>
     <h1>Katalog anime dan film</h1>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Cari judul di halaman ini" aria-label="Cari judul">
+      <select id="type-filter" aria-label="Jenis"><option value="">Semua</option><option value="anime">Anime</option><option value="film">Film</option></select>
+    </div>
     <p id="status" role="status"></p>
     <div id="media-list"></div>
     <nav class="pager"><button id="prev" type="button" hidden>Sebelumnya</button><button id="next" type="button" hidden>Berikutnya</button></nav>

@@ -104,6 +104,7 @@ async function submitForm(event, action) {
 function renderNav() {
   const links = [['index.html', 'Katalog']];
   if (getRole() === 'creator') links.push(['creator.html', 'Creator Studio']);
+  if (isLoggedIn()) links.push(['koleksi.html', 'Koleksi Saya']);
   if (!isLoggedIn()) links.push(['login.html', 'Masuk'], ['register.html', 'Daftar']);
 
   const items = links.map(([href, text]) => {
